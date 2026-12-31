@@ -1,0 +1,255 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Mark from '../components/Mark.astro';
+import { colors } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FIRST_R, LAST_R, O_RADIUS } from '../lib/mark';
+
+const versions = [
+  { name: 'color', on: 'mist', label: 'Color, for light backgrounds' },
+  { name: 'reverse', on: 'ink', label: 'Reverse, for Ink and dark photos' },
+  { name: 'white', on: 'blue', label: 'White, for Blue and one-color use' },
+  { name: 'ink', on: 'white', label: 'Ink, for one-color print' },
+];
+const sizes = { logo: [470.62, 96], symbol: [96, 96] };
+---
+
+<BaseLayout
+  title="Brand | Rorfost"
+  description="The Rorfost logo, colors and typeface, with files to download."
+>
+  <Header />
+  <main id="main-content">
+    <section class="shell intro">
+      <h1>It starts with r, o, r</h1>
+      <p>
+        Our mark is made of the first three letters of the name. Two r shapes,
+        one turned upside down, lock around an o. The o is the point: the one
+        thing a product has to do well.
+      </p>
+      <ul class="anatomy">
+        <li>
+          <svg viewBox="0 0 96 96" aria-hidden="true"
+            ><path d={FIRST_R}></path></svg
+          >
+          First r
+        </li>
+        <li>
+          <svg class="o" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r={O_RADIUS}></circle>
+          </svg>
+          The o
+        </li>
+        <li>
+          <svg viewBox="0 0 96 96" aria-hidden="true"
+            ><path d={LAST_R}></path></svg
+          >
+          Last r, turned
+        </li>
+        <li><Mark />Together</li>
+      </ul>
+    </section>
+
+    <section class="shell">
+      <h2>Logo</h2>
+      <p class="note">
+        Use the full logo where the name is not written nearby, and the symbol
+        where space is small. Leave free space around it, at least the width of
+        the o. Do not stretch, turn or outline it, or change its colors.
+      </p>
+      <div class="versions">
+        {
+          versions.map(({ name, on, label }) => (
+            <figure>
+              <div class="stage" style={`background: var(--${on})`}>
+                {(['logo', 'symbol'] as const).map((type) => (
+                  <img
+                    class={type}
+                    src={`/brand/${type}-${name}.svg`}
+                    alt=""
+                    width={sizes[type][0]}
+                    height={sizes[type][1]}
+                    loading="lazy"
+                  />
+                ))}
+              </div>
+              <figcaption>
+                <span>{label}</span>
+                {(['logo', 'symbol'] as const).map((type) => (
+                  <span class="downloads">
+                    {type === 'logo' ? 'Logo' : 'Symbol'}
+                    {['svg', 'png'].map((format) => (
+                      <a
+                        href={`/brand/${type}-${name}.${format}`}
+                        download={`rorfost-${type}-${name}.${format}`}
+                        aria-label={`Download the ${name} ${type} as ${format.toUpperCase()}`}
+                      >
+                        {format.toUpperCase()}
+                      </a>
+                    ))}
+                  </span>
+                ))}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="shell">
+      <h2>Color</h2>
+      <p class="note">Ink and Blue are the brand. The others support them.</p>
+      <ul class="colors">
+        {
+          colors.map(({ name, hex, use }) => (
+            <li>
+              <span class="swatch" style={`background: ${hex}`} />
+              <strong>{name}</strong>
+              <code>{hex}</code>
+              <span>{use}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="shell type">
+      <h2>Typeface</h2>
+      <p class="note">
+        We use Mona Sans for everything: bold and slightly wide for headings,
+        normal width for reading. It is free under the SIL Open Font License,
+        and you can <a href="https://github.com/github/mona-sans"
+          >get it on GitHub</a
+        >.
+      </p>
+      <p class="specimen" aria-hidden="true">Rr Oo Ff Ss Tt</p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  section {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  .intro {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+  .intro h1 {
+    max-width: 14ch;
+  }
+  .intro > p {
+    max-width: 40rem;
+    margin-top: 1.75rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  }
+  .anatomy {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 6vw, 6rem);
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    padding: 0;
+    font-weight: 600;
+    list-style: none;
+  }
+  .anatomy :global(svg) {
+    fill: currentColor;
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  .anatomy .o {
+    fill: var(--blue);
+  }
+  .note {
+    max-width: 42rem;
+    margin-top: 1.25rem;
+  }
+
+  .versions {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    margin-top: 3rem;
+  }
+  figure {
+    margin: 0;
+  }
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12%;
+    aspect-ratio: 2.1;
+    border: 1px solid var(--line);
+    border-radius: clamp(2rem, 5vw, 4rem) 0;
+  }
+  .stage img {
+    height: auto;
+  }
+  .stage .logo {
+    width: 50%;
+  }
+  .stage .symbol {
+    width: 12%;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.75rem;
+    margin-top: 1rem;
+  }
+  figcaption > span:first-child {
+    flex: 1 1 100%;
+    font-weight: 600;
+  }
+  .downloads {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .colors {
+    display: grid;
+    gap: 2rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .colors li {
+    display: grid;
+    align-content: start;
+  }
+  .colors span:last-child {
+    color: var(--slate);
+  }
+  .colors code {
+    font: inherit;
+    user-select: all;
+  }
+  .swatch {
+    height: 9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem 0;
+  }
+
+  .specimen {
+    margin-top: 2.5rem;
+    font-size: clamp(3rem, 12.5vw, 11.5rem);
+    font-weight: 700;
+    font-stretch: 106%;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .anatomy {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .versions {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

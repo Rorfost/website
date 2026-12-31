@@ -1,18 +1,56 @@
 ---
-import Brand from '../components/Brand.astro';
+import Header from '../components/Header.astro';
+import Mark from '../components/Mark.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Page not found — Rorfost"
-  description="The page you requested could not be found."
-  noIndex={true}
+  title="Page not found | Rorfost"
+  description="There is no page at this address."
+  noIndex
 >
-  <main class="not-found shell">
-    <Brand />
-    <p class="eyebrow">404</p>
-    <h1>This page is not here.</h1>
-    <p>It may have moved, or the address may be incorrect.</p>
-    <a class="button" href="/">Return home</a>
-  </main>
+  <div class="page">
+    <Header />
+    <main id="main-content" class="shell">
+      <div>
+        <h1>There is no page here</h1>
+        <p>It may have moved, or the link may have a typing mistake.</p>
+        <a class="button" href="/">Go to the home page</a>
+      </div>
+      <div class="empty-mark"><Mark empty /></div>
+    </main>
+  </div>
 </BaseLayout>
+
+<style>
+  .page {
+    min-height: 100svh;
+    --accent: var(--sky);
+    --mark: var(--blue);
+    color: var(--white);
+    background: var(--ink);
+  }
+  main {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+  p {
+    max-width: 30rem;
+    margin: 1.75rem 0 2.25rem;
+    color: var(--haze);
+    font-size: 1.25rem;
+  }
+  .empty-mark {
+    width: min(50vw, 24rem);
+    justify-self: end;
+  }
+  @media (min-width: 48rem) {
+    main {
+      grid-template-columns: 1.55fr 1fr;
+    }
+    .empty-mark {
+      width: min(100%, 24rem);
+    }
+  }
+</style>

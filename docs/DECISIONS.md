@@ -10,8 +10,16 @@ Company facts and projects are stored in one typed file so future edits remain s
 
 ## No invented public claims
 
-Unconfirmed products, client services, contact details, social links and domain are omitted. GitHub is the current working contact fallback.
+Every statement about a product comes from its repository. Client services, user numbers and personal contact details are left out. GitHub is the contact point.
 
-## Cloudflare Workers Static Assets
+## Plain CSS
 
-Cloudflare Workers serves the static `dist/` output defined in `wrangler.jsonc`. This keeps public pages and optimized images out of the Worker runtime. GitHub Actions only verifies source quality.
+The site has three pages and one small visual system. Custom properties and scoped Astro styles cover it, so Tailwind was removed.
+
+## The mark as the design system
+
+The shape of the logo, with two opposite round corners, is also the shape of buttons and picture frames. The large mark on the homepage locks together once when the page loads. There is no other automatic motion, and none at all when a visitor prefers reduced motion.
+
+## Cloudflare Pages
+
+Cloudflare Pages builds the `main` branch and serves the static `dist/` output. GitHub Actions only verifies source quality.

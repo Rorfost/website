@@ -1,0 +1,57 @@
+---
+import { FIRST_R, LAST_R, O_RADIUS } from '../lib/mark';
+
+interface Props {
+  /** Lock the two letters together when the page loads. */
+  assemble?: boolean;
+  /** Leave the o out. */
+  empty?: boolean;
+}
+
+const { assemble = false, empty = false } = Astro.props;
+---
+
+<svg class:list={['mark', { assemble }]} viewBox="0 0 96 96" aria-hidden="true">
+  <path class="first" d={FIRST_R}></path>
+  <path class="last" d={LAST_R}></path>
+  {!empty && <circle cx="48" cy="48" r={O_RADIUS} />}
+</svg>
+
+<style>
+  .mark {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: var(--mark, currentColor);
+  }
+  circle {
+    fill: var(--mark-o, var(--accent));
+    transform-origin: 48px 48px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .assemble .first {
+      animation: slide 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      --from: 96px;
+    }
+    .assemble .last {
+      animation: slide 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      --from: -96px;
+    }
+    .assemble circle {
+      animation: appear 0.45s 0.75s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+    }
+  }
+  @keyframes slide {
+    from {
+      transform: translateY(var(--from));
+    }
+  }
+  @keyframes appear {
+    from {
+      transform: scale(0);
+    }
+  }
+</style>

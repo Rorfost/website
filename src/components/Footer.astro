@@ -1,16 +1,108 @@
 ---
-import { site } from '../data/site';
-import Brand from './Brand.astro';
+import { navigation, products, site } from '../data/site';
+import Logo from './Logo.astro';
+import Mark from './Mark.astro';
 
 const year = new Date().getFullYear();
+const elsewhere = navigation.filter(({ href }) => !href.includes('#'));
 ---
 
-<footer class="site-footer">
-  <div class="shell footer-inner">
-    <Brand />
-    <p>© {year} {site.name}. Building useful software with care.</p>
-    <a href={site.githubUrl} target="_blank" rel="noreferrer">
-      GitHub <span aria-hidden="true">&rarr;</span>
-    </a>
+<footer>
+  <div class="invite">
+    <div class="shell">
+      <div class="invite-text">
+        <h2>See what we build next</h2>
+        <p>
+          The code and the next ideas are on GitHub. If something is broken or
+          missing, open an issue there and tell us.
+        </p>
+        <a class="button" href={site.githubUrl}>Rorfost on GitHub</a>
+      </div>
+    </div>
+    <div class="invite-mark"><Mark /></div>
+  </div>
+  <div class="base">
+    <div class="shell base-row">
+      <Logo />
+      <nav aria-label="Footer">
+        {products.map(({ name, link }) => <a href={link.url}>{name}</a>)}
+        {elsewhere.map(({ label, href }) => <a href={href}>{label}</a>)}
+      </nav>
+      <p>© {year} {site.name}</p>
+    </div>
   </div>
 </footer>
+
+<style>
+  .invite {
+    --accent: var(--white);
+    --mark: var(--white);
+    --mark-o: var(--ink);
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(4.5rem, 9vw, 8.5rem) clamp(17rem, 62vw, 24rem);
+    color: var(--white);
+    background: var(--blue);
+  }
+  .invite-text {
+    max-width: 34rem;
+  }
+  .invite p {
+    margin: 1.5rem 0 2.25rem;
+    font-size: 1.25rem;
+  }
+  .invite .button {
+    color: var(--ink);
+    background: var(--white);
+  }
+  .invite-mark {
+    position: absolute;
+    right: -5rem;
+    bottom: -7rem;
+    width: 20rem;
+  }
+
+  .base {
+    --accent: var(--sky);
+    color: var(--white);
+    background: var(--ink);
+  }
+  .base-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-block: 2.5rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  .base p {
+    color: var(--haze);
+  }
+
+  @media (min-width: 48rem) {
+    .invite {
+      padding-block: clamp(4.5rem, 9vw, 8.5rem);
+    }
+    .invite-text {
+      max-width: min(34rem, 52%);
+    }
+    .invite-mark {
+      top: 50%;
+      right: max(-9rem, -10vw);
+      bottom: auto;
+      width: clamp(26rem, 46vw, 44rem);
+      transform: translateY(-50%);
+    }
+  }
+</style>
