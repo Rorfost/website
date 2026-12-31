@@ -6,12 +6,19 @@ Use Node.js 24 LTS and npm 11. The exact npm release is declared in `package.jso
 
 ## Public site origin
 
-Set `PUBLIC_SITE_ORIGIN` only after a real production domain is known, for example `https://example.pages.dev` or the final custom domain. Astro then generates canonical and Open Graph URLs plus `sitemap-index.xml` from that value.
+Canonical links, link previews and the sitemap use `https://rorfost.pages.dev`. When the site moves to its own domain, change the default in `astro.config.mjs`, or set `PUBLIC_SITE_ORIGIN` in the build environment.
 
-Do not set it to localhost or a guessed domain. No secrets are required for this static site, so no `.env.example` file is included.
+Preview builds on Cloudflare Pages tell search engines not to index them. The layout reads `CF_PAGES_BRANCH` for this. No secrets are required.
 
 ## Content and branding
 
-Update `src/data/site.ts` with approved contact details, social links and project entries. Projects render automatically only when entries are present. Approved logo, icon and social-preview source files live in `src/assets/` and are imported by the layout and brand component.
+Update `src/data/site.ts` for text about products, links and principles. A product needs a screenshot in `src/assets/products/`. Leave out personal data, such as phone numbers and names of students. Astro makes smaller WebP versions during the build.
 
-The logo and hero icon are transformed by Astro's Sharp image service during `npm run build`. The generated files are emitted to `dist/_astro/`; they must be served as static assets. The site does not use Astro's runtime `/_image` endpoint.
+The logo files come from the Rorfost brand kit. Do not edit them here: change the kit, build it, and copy these files.
+
+| From the kit                                                  | To                          |
+| ------------------------------------------------------------- | --------------------------- |
+| `logo/svg/logo-color.svg`                                     | `src/assets/brand/logo.svg` |
+| `logo/svg/*`, `logo/png/*`                                    | `public/brand/`             |
+| `app-icon/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | `public/`                   |
+| `social/link-preview.png`                                     | `public/`                   |

@@ -1,22 +1,23 @@
 # Deployment
 
-Cloudflare Workers Static Assets is the deployment path. GitHub Actions verifies code; it does not deploy the website.
+Cloudflare Pages is connected to the GitHub repository. A push to `main` builds the site and publishes it at [rorfost.pages.dev](https://rorfost.pages.dev). Pushes to other branches get a preview address. GitHub Actions verifies code and does not deploy.
 
-## Deploy the static Worker
+## Release a change
 
-1. In `wrangler.jsonc`, set `name` to the existing production Worker name before the first deployment. The configuration deploys only the `dist/` directory as Worker Static Assets.
-2. Authenticate Wrangler with the Cloudflare account that owns the Worker, then run `npm run deploy` from the production branch. This command builds before uploading, so the optimized files in `dist/_astro/` are deployed with the HTML that references them.
-3. If using Cloudflare's Git-based Worker builds, configure its deploy command as `npm run deploy`; do not add the Astro Cloudflare adapter or a separate image-processing Worker.
-4. Set `PUBLIC_SITE_ORIGIN` to the real production Worker or custom-domain URL in the production environment. Set preview builds to no-index by retaining `CF_PAGES_BRANCH`, which Cloudflare provides.
+1. Open a pull request. Wait for the `CI / verify` check, and look at the Cloudflare preview on a phone and on a desktop.
+2. Merge it into `main`. Cloudflare Pages builds and publishes it.
+3. Open the live site and check the change.
 
-## Reviews and release
+Cloudflare does not wait for CI. To block a merge that fails, add a GitHub ruleset for `main` that requires `CI / verify`.
 
-Run `npm run preview:production` before merging to exercise the production static-asset routing locally, then inspect the Cloudflare preview URL on desktop and mobile. A successful GitHub Actions run is separate from the Cloudflare deployment; Cloudflare does not wait for CI unless an account-level gate is added.
+## Local production preview
 
-Configure a GitHub branch ruleset for `main` that requires pull requests and the `CI / verify` status check. If the account plan or repository permissions do not support it, document that limitation in the repository settings.
+`npm run preview:production` builds the site and serves it with Wrangler on port 8787, with the same routing and 404 page as production. The browser tests use it too. `wrangler.jsonc` exists for this.
 
-## Custom domains and rollback
+## Roll back
 
-Add a custom domain in the Worker dashboard and complete its DNS instructions. Cloudflare retains previous Worker versions: use the Worker Versions dashboard to roll back to a known-good deployment if needed. For a failed build, inspect the deployment log, fix the source branch, and push a new commit.
+In the Cloudflare dashboard, open the Pages project, choose an earlier deployment and roll back to it. Then fix the cause on a branch.
 
-Cloudflare Workers is not connected or live-verified by this repository alone. An account owner must complete the dashboard steps above.
+## Custom domain
+
+Add the domain in the Pages project and follow the DNS steps. Then change the default origin, as described in [Configuration](CONFIGURATION.md#public-site-origin).

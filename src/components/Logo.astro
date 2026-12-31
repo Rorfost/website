@@ -1,0 +1,25 @@
+---
+import LogoSvg from '../assets/brand/logo.svg';
+---
+
+<a href="/" aria-label="Rorfost home">
+  <LogoSvg aria-hidden="true" />
+</a>
+
+<style>
+  a {
+    display: block;
+  }
+  /* Letters take the text color and the o takes the accent of the section. */
+  a :global(svg) {
+    display: block;
+    width: 9.5rem;
+    height: auto;
+  }
+  a :global(path) {
+    fill: currentColor;
+  }
+  a :global(circle) {
+    fill: var(--accent);
+  }
+</style>

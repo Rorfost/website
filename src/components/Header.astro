@@ -1,56 +1,88 @@
 ---
-import { navigation, site } from '../data/site';
-import Brand from './Brand.astro';
+import { navigation } from '../data/site';
+import Logo from './Logo.astro';
 ---
 
-<header class="site-header">
-  <div class="shell header-inner">
-    <Brand />
-    <button
-      class="menu-button"
-      type="button"
-      aria-expanded="false"
-      aria-controls="site-navigation"
-    >
-      <span class="sr-only">Toggle navigation</span>
-      <span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
-    <nav id="site-navigation" aria-label="Main navigation">
-      <ul>
-        {
-          navigation.map((item) => (
-            <li>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-      <a
-        class="button button--small"
-        href={site.githubUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        View GitHub <span aria-hidden="true">&rarr;</span>
-      </a>
-    </nav>
-  </div>
+<header class="site-header shell">
+  <Logo />
+  <button class="menu-button" type="button" popovertarget="site-navigation">
+    Menu
+  </button>
+  <nav id="site-navigation" aria-label="Main" popover>
+    {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+  </nav>
 </header>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('.menu-button');
-  const navigation = document.querySelector<HTMLElement>('#site-navigation');
-
-  button?.addEventListener('click', () => {
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!isOpen));
-    navigation?.classList.toggle('is-open', !isOpen);
-  });
-
-  navigation?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      button?.setAttribute('aria-expanded', 'false');
-      navigation?.classList.remove('is-open');
-    });
+  // Links to a section of the same page do not reload it, so close the menu.
+  const menu = document.querySelector<HTMLElement>('#site-navigation');
+  menu?.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest('a');
+    if (link && menu.matches(':popover-open')) menu.hidePopover();
   });
 </script>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.75rem;
+  }
+  nav {
+    border: 0;
+    color: inherit;
+  }
+  nav a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .menu-button {
+    padding: 0.65rem 1.1rem;
+    border: 0;
+    border-radius: 1rem 0;
+    color: var(--ink);
+    background: var(--white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 47.99rem) {
+    nav:popover-open {
+      position: fixed;
+      inset: 5.5rem 1.25rem auto;
+      display: grid;
+      width: auto;
+      padding: 1.25rem 1.5rem;
+      border-radius: 2rem 0;
+      color: var(--ink);
+      background: var(--white);
+    }
+    nav::backdrop {
+      background: rgb(11 16 32 / 60%);
+    }
+    nav a {
+      padding-block: 0.7rem;
+      font-size: 1.375rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .menu-button {
+      display: none;
+    }
+    nav {
+      position: static;
+      display: flex;
+      gap: 2.25rem;
+      margin: 0;
+      padding: 0;
+      background: none;
+    }
+  }
+</style>
